@@ -97,7 +97,7 @@ export default async function HomePage() {
             </figure>
             <figure className="group relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
               <Image src={podiumImage} alt={`${siteConfig.name} speaking at a podium`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
-              <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">Scientific communication</figcaption>
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">Leadership &amp; public speaking</figcaption>
             </figure>
           </div>
         </div>
