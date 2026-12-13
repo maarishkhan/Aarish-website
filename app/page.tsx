@@ -114,13 +114,13 @@ export default async function HomePage() {
             {[
               { value: 6, suffix: '', label: 'Presentations' },
               { value: 5, suffix: '', label: 'Abstracts' },
-              { value: 1, suffix: '', label: 'First-author paper' },
+              { value: 'IEEE', suffix: '', label: 'First-author paper' },
               { value: 4, suffix: '+', label: 'Labs' },
               { value: 600, suffix: '+', label: 'Volunteer hours' },
             ].map((stat) => (
               <div key={stat.label} className="text-center last:col-span-2 md:border-r md:border-white/10 md:last:col-span-1 md:last:border-r-0">
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent-light"><CountUp value={stat.value} suffix={stat.suffix} /></dd>
+                <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent-light">{typeof stat.value === 'number' ? <CountUp value={stat.value} suffix={stat.suffix} /> : stat.value}</dd>
                 <dd className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">{stat.label}</dd>
               </div>
             ))}
