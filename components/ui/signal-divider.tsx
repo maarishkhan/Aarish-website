@@ -26,6 +26,14 @@ const trace = Array.from({ length: WIDTH / 2 + 1 }, (_, index) => {
 export function SignalDivider({ className = '' }: { className?: string }) {
   return (
     <svg className={`signal-divider ${className}`} viewBox={`0 0 ${WIDTH} 90`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g className="signal-grid">
+        {Array.from({ length: 21 }, (_, index) => (
+          <line key={index} x1={index * 80} y1="6" x2={index * 80} y2="84" />
+        ))}
+        {[18, 54, 78].map((y) => (
+          <line key={y} x1="0" y1={y} x2={WIDTH} y2={y} />
+        ))}
+      </g>
       <path id="signal-trace" d={trace} className="signal-base" pathLength={1000} />
       <path d={trace} className="signal-glow" pathLength={1000} />
       <g className="signal-motion">

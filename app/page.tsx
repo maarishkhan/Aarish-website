@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Route } from 'next';
 import { ArrowRight, Cpu, Dna, Globe, Microscope } from 'lucide-react';
-import { NeuralNetwork } from '@/components/ui/neural-network';
+import { NeuronField } from '@/components/ui/neuron-field';
 import { SignalDivider } from '@/components/ui/signal-divider';
 import { CountUp } from '@/components/ui/count-up';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
@@ -50,7 +50,8 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
       <section className="hero-band relative overflow-hidden text-white">
         <div className="pattern-hex absolute inset-0" aria-hidden="true" />
-        <NeuralNetwork className="absolute inset-0 h-full w-full" />
+        <NeuronField className="absolute inset-0 h-full w-full" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1e32]/75 via-[#0b1e32]/35 to-transparent" aria-hidden="true" />
         <div className="container-shell relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
           <div>
             <p className="eyebrow eyebrow-light reveal reveal-1">{siteConfig.title}</p>
