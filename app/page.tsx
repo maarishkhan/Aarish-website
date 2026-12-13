@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Route } from 'next';
 import { ArrowRight, Cpu, Dna, Globe, Microscope } from 'lucide-react';
-import { Helix } from '@/components/ui/helix';
+import { NeuralNetwork } from '@/components/ui/neural-network';
+import { SignalDivider } from '@/components/ui/signal-divider';
 import { CountUp } from '@/components/ui/count-up';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { readCvContent } from '@/lib/cv-content-store';
@@ -49,7 +50,7 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
       <section className="hero-band relative overflow-hidden text-white">
         <div className="pattern-hex absolute inset-0" aria-hidden="true" />
-        <Helix className="helix inset-y-0 left-1/2 hidden w-[28rem] -translate-x-1/2 lg:block" />
+        <NeuralNetwork className="absolute inset-0 h-full w-full" />
         <div className="container-shell relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
           <div>
             <p className="eyebrow eyebrow-light reveal reveal-1">{siteConfig.title}</p>
@@ -99,6 +100,8 @@ export default async function HomePage() {
             </figure>
           </div>
         </div>
+
+        <SignalDivider className="relative" />
 
         <div className="relative border-t border-white/10 bg-black/20 backdrop-blur-sm">
           <dl className="container-shell grid grid-cols-2 gap-y-6 py-7 md:grid-cols-4">
