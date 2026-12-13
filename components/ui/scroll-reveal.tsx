@@ -20,7 +20,8 @@ export function ScrollReveal() {
       element.style.removeProperty('--reveal-delay');
     };
 
-    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Automated and AI browsers read or screenshot the page without scrolling, so show everything at once for them.
+    if (typeof IntersectionObserver === 'undefined' || navigator.webdriver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       targets.forEach(finish);
       return;
     }

@@ -44,7 +44,7 @@ export function SignalDivider({ className = '', animated = true, height }: { cla
         <g className="signal-motion">
           <circle className="signal-dot" r="1">
             <animateMotion dur="7s" repeatCount="indefinite">
-              <mpath href={`#${traceId}`} />
+              <mpath href={`#${traceId}`} xlinkHref={`#${traceId}`} />
             </animateMotion>
           </circle>
         </g>

@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Source_Serif_4 } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { getSiteConfig } from '@/data/site-config';
@@ -10,6 +10,15 @@ import { isAnnouncementLive, readAnnouncement } from '@/lib/announcement-store';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 const serif = Source_Serif_4({ subsets: ['latin'], display: 'swap', variable: '--font-serif' });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  // The site has a light design only; stops browsers' forced dark modes from inverting it.
+  colorScheme: 'light',
+  themeColor: '#0b1e32',
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = await getSiteConfig();
@@ -22,6 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: siteConfig.headline,
     authors: [{ name: siteConfig.name }],
+    // Stops iOS Safari and Edge turning years, counts and IDs into phone, email or map links.
+    formatDetection: { telephone: false, email: false, address: false },
     keywords: [siteConfig.name, 'Aarish Khan', 'Biomedical Engineering and Sciences', 'Community-Driven Engineering', 'Bispecific Antibody', 'University at Buffalo Honors College', 'Biomedical Engineering', 'Computational Biology', 'Cancer Immunotherapy', 'Genomics', 'Computational Genetics', 'Synthetic Biology', 'Biomedical Engineering Student'],
 
     openGraph: {

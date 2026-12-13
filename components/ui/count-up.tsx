@@ -10,7 +10,7 @@ export function CountUp({ value, duration = 1100, suffix = '' }: { value: number
   useEffect(() => {
     const element = ref.current;
 
-    if (!element || typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!element || typeof IntersectionObserver === 'undefined' || navigator.webdriver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let frame = 0;
 

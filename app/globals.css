@@ -34,6 +34,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   overflow-x: clip;
   background: linear-gradient(180deg, #f7fafc 0%, #edf6ff 100%);
   color: var(--foreground);
@@ -93,6 +94,28 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .signal-motion, .signal-glow { display: none; }
   .signal-rest { display: inline; animation: none; }
+}
+
+/* Older Safari (before 16) lacks overflow: clip and ignores the mobile-viewport units below. */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* iOS Safari zooms the page when a field under 16px is focused. */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @keyframes helix-breathe {
