@@ -201,7 +201,7 @@ function drawNeuron(ctx: CanvasRenderingContext2D, neuron: Neuron) {
 }
 
 /** Decorative neurons that fire, conduct action potentials down their axons, and excite their neighbours across synapses. */
-export function NeuronField({ className = '' }: { className?: string }) {
+export function NeuronField({ className = '', animated = true }: { className?: string; animated?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -211,7 +211,7 @@ export function NeuronField({ className = '' }: { className?: string }) {
     if (!canvas || !context) return;
 
     const ctx = context;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = !animated || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const layers: HTMLCanvasElement[] = [document.createElement('canvas'), document.createElement('canvas')];
     let width = 0;
     let height = 0;
@@ -485,7 +485,7 @@ export function NeuronField({ className = '' }: { className?: string }) {
 
     intersection.observe(canvas);
     resizeObserver.observe(canvas);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    if (animated) window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
@@ -497,7 +497,7 @@ export function NeuronField({ className = '' }: { className?: string }) {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [animated]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

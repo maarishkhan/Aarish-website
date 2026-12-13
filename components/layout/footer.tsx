@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Route } from 'next';
 import { Mail } from 'lucide-react';
 import { getSiteConfig, getSocialLinks } from '@/data/site-config';
+import { SignalDivider } from '@/components/ui/signal-divider';
 import { SubscribeForm } from '@/components/subscribe/subscribe-form';
 import { isSignupAvailable } from '@/lib/subscribers';
 
@@ -16,6 +17,7 @@ export async function Footer() {
     <footer className="brand-band relative overflow-hidden bg-brand-dark text-slate-300 print:hidden">
       <div className="pattern-hex absolute inset-0" aria-hidden="true" />
       <div className="relative h-1 w-full bg-gradient-to-r from-brand via-gold to-gold-bright" />
+      <SignalDivider animated={false} height={34} className="relative opacity-50" />
       <div className="container-shell relative py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

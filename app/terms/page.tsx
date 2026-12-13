@@ -14,7 +14,7 @@ export default async function TermsPage() {
 
   return (
     <div className="container-shell section-shell">
-      <PageHeader eyebrow="Terms" title="Terms and disclaimer" intro={`Last updated ${legalUpdated}. By using this website you agree to the points below.`} />
+      <PageHeader eyebrow="Terms" title="Terms and disclaimer" intro={`Last updated ${legalUpdated}. By using this website you agree to the points below.`} decor={false} />
 
       <div className="max-w-3xl">
         <LegalSection title="About this site">
