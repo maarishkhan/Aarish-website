@@ -6,7 +6,7 @@ import { getSiteConfig } from '@/data/site-config';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { AnnouncementBanner } from '@/components/announcement/announcement-banner';
-import { readAnnouncement } from '@/lib/announcement-store';
+import { isAnnouncementLive, readAnnouncement } from '@/lib/announcement-store';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 const serif = Source_Serif_4({ subsets: ['latin'], display: 'swap', variable: '--font-serif' });
@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           >
             Skip to main content
           </a>
-          {announcement?.active && <AnnouncementBanner id={announcement.id} message={announcement.message} link={announcement.link} />}
+          {announcement && isAnnouncementLive(announcement) && <AnnouncementBanner id={announcement.id} message={announcement.message} link={announcement.link} createdAt={announcement.createdAt} />}
           <Navbar />
           <main id="main">{children}</main>
           <Footer />

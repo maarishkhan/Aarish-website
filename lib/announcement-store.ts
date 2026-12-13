@@ -6,6 +6,9 @@ import { getServiceClient } from '@/lib/supabase-admin';
 
 const SETTINGS_KEY = 'announcement';
 
+/** Banners stop showing this many days after they were published. */
+export const ANNOUNCEMENT_DAYS = 21;
+
 export type Announcement = {
   /** Changes on every announcement so a dismissed banner reappears for new news. */
   id: string;
@@ -41,6 +44,14 @@ function parse(raw: unknown): Announcement | null {
     active: source.active !== false,
     createdAt: String(source.createdAt ?? ''),
   };
+}
+
+export function isAnnouncementLive(announcement: Announcement | null, now = Date.now()) {
+  if (!announcement?.active) return false;
+
+  const published = Date.parse(announcement.createdAt);
+
+  return Number.isNaN(published) || now - published < ANNOUNCEMENT_DAYS * 86_400_000;
 }
 
 /** Only same-site paths and http(s) URLs are allowed as banner links. */

@@ -6,15 +6,14 @@ import { NeuronField } from '@/components/ui/neuron-field';
 import { SignalDivider } from '@/components/ui/signal-divider';
 import { CountUp } from '@/components/ui/count-up';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { readCvContent } from '@/lib/cv-content-store';
-import { awards, getSiteConfig, getSocialLinks, featuredResearch, interests, presentedAt, publications, recognizedBy, researchProjects } from '@/data/site-config';
+import { awards, getSiteConfig, getSocialLinks, featuredResearch, interests, presentedAt, publications, recognizedBy } from '@/data/site-config';
 
 const interestIcons = [Microscope, Dna, Globe, Cpu];
 
 export const metadata = { alternates: { canonical: '/' } };
 
 export default async function HomePage() {
-  const [siteConfig, cvContent] = await Promise.all([getSiteConfig(), readCvContent()]);
+  const siteConfig = await getSiteConfig();
   const socialLinks = getSocialLinks(siteConfig).filter((link) => link.enabled);
 
   const enabledSections = siteConfig.templateSections
@@ -57,6 +56,7 @@ export default async function HomePage() {
             <p className="eyebrow eyebrow-light reveal reveal-1">{siteConfig.title}</p>
             <h1 className="reveal reveal-2 mt-4 text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">{siteConfig.name}</h1>
             <p className="reveal reveal-3 mt-6 max-w-xl text-lg leading-8 text-slate-200">{siteConfig.headline}</p>
+            <p className="reveal reveal-3 mt-4 max-w-xl text-base font-medium leading-7 text-accent-light">Open to research collaborations, mentorship, and community-engineering partnerships.</p>
             <p className="reveal reveal-3 mt-4 inline-flex max-w-xl items-start gap-2 text-sm text-slate-300">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-bright" />
               {siteConfig.university} · {siteConfig.location}
@@ -68,6 +68,11 @@ export default async function HomePage() {
               <Link href="/cv" className="btn btn-outline-light">
                 View CV
               </Link>
+              {publications[0] && (
+                <Link href={`/publications/${publications[0].slug}` as Route} className="btn btn-outline-light">
+                  Read my IEEE paper
+                </Link>
+              )}
             </div>
             {socialLinks.length > 0 && (
               <div className="reveal reveal-4 mt-6 flex flex-wrap gap-2">
@@ -89,11 +94,11 @@ export default async function HomePage() {
           <div className="reveal reveal-3 grid h-[26rem] grid-cols-2 grid-rows-2 gap-3 sm:h-[30rem]">
             <figure className="group relative row-span-2 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
               <Image src={profileImage} alt={`${siteConfig.name} at NASA Kennedy Space Center`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
-              <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">NASA Kennedy Space Center</figcaption>
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">SmallSat · NASA Kennedy Space Center</figcaption>
             </figure>
             <figure className="group relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
               <Image src={posterImage} alt={`${siteConfig.name} presenting cancer immunotherapy research`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
-              <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">ACS NERD 2025</figcaption>
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">Poster Award · ACS NERD 2025</figcaption>
             </figure>
             <figure className="group relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
               <Image src={podiumImage} alt={`${siteConfig.name} speaking at a podium`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
@@ -105,20 +110,45 @@ export default async function HomePage() {
         <SignalDivider className="relative" />
 
         <div className="relative border-t border-white/10 bg-black/20 backdrop-blur-sm">
-          <dl className="container-shell grid grid-cols-2 gap-y-6 py-7 md:grid-cols-4">
+          <dl className="container-shell grid grid-cols-2 gap-y-6 py-7 md:grid-cols-5">
             {[
-              { value: researchProjects.filter((item) => item.published).length, label: 'Research projects' },
-              { value: 'IEEE', label: 'First-author paper' },
-              { value: cvContent.conferences.length, label: 'Conferences' },
-              { value: awards.length, label: 'Awards & honors' },
+              { value: 6, suffix: '', label: 'Presentations' },
+              { value: 5, suffix: '', label: 'Abstracts' },
+              { value: 1, suffix: '', label: 'First-author paper' },
+              { value: 4, suffix: '+', label: 'Labs' },
+              { value: 600, suffix: '+', label: 'Volunteer hours' },
             ].map((stat) => (
-              <div key={stat.label} className="text-center md:border-r md:border-white/10 md:last:border-r-0">
+              <div key={stat.label} className="text-center last:col-span-2 md:border-r md:border-white/10 md:last:col-span-1 md:last:border-r-0">
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent-light">{typeof stat.value === 'number' ? <CountUp value={stat.value} /> : stat.value}</dd>
+                <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent-light"><CountUp value={stat.value} suffix={stat.suffix} /></dd>
                 <dd className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">{stat.label}</dd>
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-white py-8" aria-label="What I am currently working on">
+        <div className="container-shell" data-reveal>
+          <p className="eyebrow">Currently</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: 'Williams Lab', role: 'Computational genetics research' },
+              { name: 'Global Impact Laboratory', role: 'Founding Member & Secretary' },
+              { name: 'UB ScholarWorks', role: 'Editorial Fellow' },
+              { name: 'Biomedical Engineering Society', role: 'Battle Bots Team Lead' },
+            ].map((item) => (
+              <li key={item.name}>
+                <Link href="/experience" className="card-surface card-hover flex h-full items-start gap-3 border-l-4 border-l-gold p-4">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <span>
+                    <span className="block text-sm font-semibold text-brand-dark">{item.name}</span>
+                    <span className="mt-0.5 block text-xs text-slate-600">{item.role}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

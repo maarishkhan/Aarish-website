@@ -1,5 +1,5 @@
 import { requireAdminSession } from '@/lib/admin-auth';
-import { readAnnouncement } from '@/lib/announcement-store';
+import { ANNOUNCEMENT_DAYS, isAnnouncementLive, readAnnouncement } from '@/lib/announcement-store';
 import { isEmailConfigured } from '@/lib/email';
 import { countConfirmedSubscribers } from '@/lib/subscribers';
 import { clearAnnouncementAction, publishAnnouncementAction } from '@/app/admin/announce/actions';
@@ -20,7 +20,7 @@ export default async function AnnouncePage({ searchParams }: { searchParams: Pro
   const subscriberCount = await countConfirmedSubscribers();
   const emailReady = isEmailConfigured();
   const current = await readAnnouncement();
-  const live = current?.active ? current : null;
+  const live = isAnnouncementLive(current) ? current : null;
 
   return (
     <div className="container-shell section-shell">
@@ -44,7 +44,7 @@ export default async function AnnouncePage({ searchParams }: { searchParams: Pro
             </form>
           </>
         ) : (
-          <p className="mt-2 text-slate-600">No banner is live.</p>
+          <p className="mt-2 text-slate-600">No banner is live.{current?.active && ` The last one expired after ${ANNOUNCEMENT_DAYS} days.`}</p>
         )}
       </div>
 
@@ -65,7 +65,7 @@ export default async function AnnouncePage({ searchParams }: { searchParams: Pro
           </span>
         </label>
         <button type="submit" className="btn btn-primary">Publish announcement</button>
-        <p className="text-xs text-slate-500">Publishing replaces the current banner and shows it again to visitors who dismissed the previous one.</p>
+        <p className="text-xs text-slate-500">Publishing replaces the current banner and shows it again to visitors who dismissed the previous one. Banners hide themselves after {ANNOUNCEMENT_DAYS} days.</p>
       </form>
     </div>
   );

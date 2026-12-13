@@ -5,16 +5,26 @@ import { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'dismissed-announcement';
 
-export function AnnouncementBanner({ id, message, link }: { id: string; message: string; link: string }) {
+const EXPIRY_DAYS = 21;
+
+export function AnnouncementBanner({ id, message, link, createdAt }: { id: string; message: string; link: string; createdAt: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // The page can be served from a static copy, so expiry is checked here too.
+    const published = Date.parse(createdAt);
+
+    if (!Number.isNaN(published) && Date.now() - published > EXPIRY_DAYS * 86_400_000) {
+      setVisible(false);
+      return;
+    }
+
     try {
       setVisible(window.localStorage.getItem(STORAGE_KEY) !== id);
     } catch {
       setVisible(true);
     }
-  }, [id]);
+  }, [id, createdAt]);
 
   if (!visible) return null;
 

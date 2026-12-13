@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Counts a number up from 0 when it scrolls into view. Renders the final value without JavaScript or with reduced motion. */
-export function CountUp({ value, duration = 1100 }: { value: number; duration?: number }) {
+export function CountUp({ value, duration = 1100, suffix = '' }: { value: number; duration?: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(value);
 
@@ -42,5 +42,5 @@ export function CountUp({ value, duration = 1100 }: { value: number; duration?: 
     };
   }, [value, duration]);
 
-  return <span ref={ref}>{shown}</span>;
+  return <span ref={ref}>{shown}{suffix}</span>;
 }
