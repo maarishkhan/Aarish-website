@@ -72,6 +72,25 @@ h2 {
   }
 }
 
+@keyframes helix-breathe {
+  from { opacity: 0.22; }
+  to { opacity: 0.4; }
+}
+
+/* Scroll reveal: only hidden when scripting is available, so content never gets stuck invisible. */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease var(--reveal-delay, 0ms), transform 0.65s ease var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer components {
   /* ---------- decorative backgrounds (self-made SVG, no external assets) ---------- */
   .pattern-hex {
@@ -104,6 +123,7 @@ h2 {
     position: absolute;
     pointer-events: none;
     opacity: 0.32;
+    animation: helix-breathe 6s ease-in-out infinite alternate;
   }
 
   .reveal {

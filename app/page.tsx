@@ -3,6 +3,8 @@ import Link from 'next/link';
 import type { Route } from 'next';
 import { ArrowRight, Cpu, Dna, Globe, Microscope } from 'lucide-react';
 import { Helix } from '@/components/ui/helix';
+import { CountUp } from '@/components/ui/count-up';
+import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { readCvContent } from '@/lib/cv-content-store';
 import { awards, getSiteConfig, getSocialLinks, featuredResearch, interests, presentedAt, publications, recognizedBy, researchProjects } from '@/data/site-config';
 
@@ -43,6 +45,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <ScrollReveal />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
       <section className="hero-band relative overflow-hidden text-white">
         <div className="pattern-hex absolute inset-0" aria-hidden="true" />
@@ -82,16 +85,16 @@ export default async function HomePage() {
           </div>
 
           <div className="reveal reveal-3 grid h-[26rem] grid-cols-2 grid-rows-2 gap-3 sm:h-[30rem]">
-            <figure className="relative row-span-2 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
-              <Image src={profileImage} alt={`${siteConfig.name} at NASA Kennedy Space Center`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top" />
+            <figure className="group relative row-span-2 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
+              <Image src={profileImage} alt={`${siteConfig.name} at NASA Kennedy Space Center`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">NASA Kennedy Space Center</figcaption>
             </figure>
-            <figure className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
-              <Image src={posterImage} alt={`${siteConfig.name} presenting cancer immunotherapy research`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-center" />
+            <figure className="group relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
+              <Image src={posterImage} alt={`${siteConfig.name} presenting cancer immunotherapy research`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">ACS NERD 2025</figcaption>
             </figure>
-            <figure className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
-              <Image src={podiumImage} alt={`${siteConfig.name} speaking at a podium`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top" />
+            <figure className="group relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
+              <Image src={podiumImage} alt={`${siteConfig.name} speaking at a podium`} fill priority sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1.5 text-xs font-semibold text-white">Scientific communication</figcaption>
             </figure>
           </div>
@@ -107,7 +110,7 @@ export default async function HomePage() {
             ].map((stat) => (
               <div key={stat.label} className="text-center md:border-r md:border-white/10 md:last:border-r-0">
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent-light">{stat.value}</dd>
+                <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent-light">{typeof stat.value === 'number' ? <CountUp value={stat.value} /> : stat.value}</dd>
                 <dd className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">{stat.label}</dd>
               </div>
             ))}
@@ -121,7 +124,7 @@ export default async function HomePage() {
             { label: 'Presented at', items: presentedAt },
             { label: 'Recognized by', items: recognizedBy },
           ].map((group) => (
-            <div key={group.label}>
+            <div key={group.label} data-reveal>
               <p className="eyebrow">{group.label}</p>
               <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2 text-sm font-medium text-brand-dark">
                 {group.items.map((item) => (
@@ -136,7 +139,7 @@ export default async function HomePage() {
       {enabledSections.researchInterests && (
         <section className="section-tight bg-white">
           <div className="container-shell">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <p className="eyebrow">Research Interests</p>
               <h2 className="text-3xl font-semibold tracking-tight text-brand-dark">Core areas of investigation</h2>
             </div>
@@ -145,7 +148,7 @@ export default async function HomePage() {
                 const Icon = interestIcons[index % interestIcons.length];
 
                 return (
-                <div key={interest.id} className="card-surface card-hover card-accent p-6">
+                <div key={interest.id} data-reveal style={{ '--reveal-delay': `${index * 90}ms` } as React.CSSProperties} className="card-surface card-hover card-accent p-6">
                   <div className="mb-5 flex items-center justify-between">
                     <div className="inline-flex rounded-xl bg-brand p-3 text-accent-light shadow-sm ring-4 ring-brand/10">
                       <Icon size={22} />
@@ -165,13 +168,13 @@ export default async function HomePage() {
       {enabledSections.featuredResearch && (
         <section className="section-tight section-wash">
           <div className="container-shell">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <p className="eyebrow">Featured Research</p>
               <h2 className="text-3xl font-semibold tracking-tight text-brand-dark">Current and recent projects</h2>
             </div>
             <div className="grid gap-6 lg:grid-cols-3">
-              {featuredResearch.map((project) => (
-                <article key={project.id} className="card-surface card-hover card-accent p-6 pt-7">
+              {featuredResearch.map((project, index) => (
+                <article key={project.id} data-reveal style={{ '--reveal-delay': `${index * 110}ms` } as React.CSSProperties} className="card-surface card-hover card-accent p-6 pt-7">
                   <div className="pill">
                     {project.status}
                   </div>
@@ -200,13 +203,13 @@ export default async function HomePage() {
       {enabledSections.publications && (
         <section className="section-tight bg-slate-100/60">
           <div className="container-shell">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <p className="eyebrow">Selected Publications</p>
               <h2 className="text-3xl font-semibold tracking-tight text-brand-dark">Peer-reviewed and scholarly work</h2>
             </div>
             <div className="space-y-4">
-              {publications.slice(0, 3).map((publication) => (
-                <article key={publication.id} className="card-surface card-hover flex flex-col gap-4 border-l-4 border-l-gold p-6 md:flex-row md:items-start md:justify-between">
+              {publications.slice(0, 3).map((publication, index) => (
+                <article key={publication.id} data-reveal style={{ '--reveal-delay': `${index * 110}ms` } as React.CSSProperties} className="card-surface card-hover flex flex-col gap-4 border-l-4 border-l-gold p-6 md:flex-row md:items-start md:justify-between">
                   <div>
                     <p className="text-xs uppercase tracking-[0.14em] text-slate-500">{publication.publicationType}</p>
                     <h3 className="mt-2 text-xl font-semibold text-brand-dark">{publication.title}</h3>
@@ -229,7 +232,7 @@ export default async function HomePage() {
       {enabledSections.researchAI && (
         <section className="py-6 sm:py-8">
           <div className="container-shell">
-            <div className="hero-band relative flex flex-col gap-6 overflow-hidden rounded-3xl p-8 text-white shadow-xl sm:p-10 md:flex-row md:items-center md:justify-between">
+            <div data-reveal className="hero-band relative flex flex-col gap-6 overflow-hidden rounded-3xl p-8 text-white shadow-xl sm:p-10 md:flex-row md:items-center md:justify-between">
               <div className="pattern-hex absolute inset-0" aria-hidden="true" />
               <div className="relative max-w-2xl">
                 <p className="eyebrow eyebrow-light">Research AI</p>
@@ -249,7 +252,7 @@ export default async function HomePage() {
       <section className="section-tight relative overflow-hidden bg-brand-dark text-white">
         <div className="pattern-hex absolute inset-0" aria-hidden="true" />
         <div className="container-shell relative">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <p className="eyebrow eyebrow-light">Get in touch</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight">Interested in collaborating?</h2>
