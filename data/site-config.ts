@@ -441,6 +441,19 @@ const defaultExperience: ExperienceItem[] = [
     displayOrder: 2,
   },
   {
+    id: 'exp-10',
+    organization: 'Global Impact Laboratory',
+    role: 'Founding Member & Secretary',
+    location: 'University at Buffalo',
+    startDate: '2026',
+    endDate: 'Present',
+    description: 'Establishing a UB student organization that partners with nonprofits and other organizations to empower undergraduates to collaborate with underserved and disenfranchised communities.',
+    responsibilities: ['Develop decentralized, community-driven engineering solutions that address real-world problems', 'Partnered with an international nonprofit and building connections with its U.S.- and Malaysia-based teams', 'Working on a water purification system for a rural Malaysian island village'],
+    skills: ['Community Engineering', 'Partnership Building', 'Leadership'],
+    researchAreas: ['Environmental Engineering', 'Public Health'],
+    displayOrder: 3,
+  },
+  {
     id: 'exp-2',
     organization: 'Nushoor',
     role: 'Water Purification Research Collaborator',
@@ -451,36 +464,7 @@ const defaultExperience: ExperienceItem[] = [
     responsibilities: ['Design low-cost, UV-based filtration systems fine-tuned for disenfranchised communities', 'Tailor system design to community-specific constraints, including limited resources, cost, maintenance, and environmental conditions', 'Support engineering decision-making for practical deployment'],
     skills: ['Systems Design', 'Public Health Engineering', 'Problem Solving'],
     researchAreas: ['Environmental Engineering', 'Public Health'],
-    displayOrder: 3,
-  },
-  {
-    id: 'exp-4',
-    organization: 'Independent Project',
-    role: 'DuoDok — Computational Frameworks for Agent-Driven Bispecific Antibody Engineering',
-    location: 'Independent research',
-    startDate: '',
-    endDate: '',
-    period: 'Personal project',
-    description: 'Building an automated computational pipeline for rapid design and in silico testing of therapeutic bispecific antibodies, deployed as a Streamlit web application.',
-    responsibilities: ['Built a Streamlit-based web app that automates parts of the bispecific antibody workflow', 'Presented at IFoRE 2025 and ACS NERD 2025'],
-    skills: ['Python', 'Streamlit', 'Computational Biology'],
-    researchAreas: ['Research Software', 'Antibody Design'],
     displayOrder: 4,
-  },
-  {
-    id: 'exp-5',
-    organization: 'UB Nanosatellite Lab',
-    role: 'Researcher — SOLARIS High-Altitude Balloon Mission',
-    location: 'University at Buffalo',
-    startDate: '',
-    endDate: '',
-    period: '2025',
-    description: 'SOLARIS: a high-altitude solar panel output variation study. Member of a five-student team that built a balloon payload carrying six solar panels.',
-    responsibilities: ['Designed electronics and wrote the code that measured output metrics for six solar panels at varying altitudes, using an Arduino Mega 2560, power meters, and barometers', 'Studied variation in solar-panel efficiency across altitude', 'Presented findings at the 2025 SmallSat Education Conference (NASA), Kennedy Space Center'],
-    skills: ['Arduino Mega 2560', 'Power meters', 'Barometers', 'Data Analysis'],
-    researchAreas: ['Sensing and Instrumentation'],
-    displayOrder: 5,
-    images: ['/uploads/balloon-initial-wiring.jpg', '/uploads/balloon-final-circuitry.jpg'],
   },
   {
     id: 'exp-6',
@@ -494,7 +478,50 @@ const defaultExperience: ExperienceItem[] = [
     responsibilities: ['Led planning and solution development for an asteroid-mining project (1st Place) and a multiple-sclerosis health wearable (Project of Distinction)', 'Co-authored abstracts and presentations for both projects', 'Selected by the Academy community as one of five Emerging Student Researchers of the Year, from over 8,000 eligible students in more than 100 countries'],
     skills: ['Team Leadership', 'Project Planning', 'Scientific Communication'],
     researchAreas: ['Health Technology', 'Space Science'],
+    displayOrder: 5,
+  },
+  {
+    id: 'exp-5',
+    organization: 'UB Nanosatellite Lab',
+    role: 'Researcher — SOLARIS High-Altitude Balloon Mission',
+    location: 'University at Buffalo',
+    startDate: '',
+    endDate: '',
+    period: '2025',
+    description: 'SOLARIS: a high-altitude solar panel output variation study. Member of a five-student team that built a balloon payload carrying six solar panels.',
+    responsibilities: ['Designed electronics and wrote the code that measured output metrics for six solar panels at varying altitudes, using an Arduino Mega 2560, power meters, and barometers', 'Studied variation in solar-panel efficiency across altitude', 'Presented findings at the 2025 SmallSat Education Conference (NASA), Kennedy Space Center'],
+    skills: ['Arduino Mega 2560', 'Power meters', 'Barometers', 'Data Analysis'],
+    researchAreas: ['Sensing and Instrumentation'],
     displayOrder: 6,
+    images: ['/uploads/balloon-initial-wiring.jpg', '/uploads/balloon-final-circuitry.jpg'],
+  },
+  {
+    id: 'exp-4',
+    organization: 'Independent Project',
+    role: 'DuoDok — Computational Frameworks for Agent-Driven Bispecific Antibody Engineering',
+    location: 'Independent research',
+    startDate: '',
+    endDate: '',
+    period: 'Personal project',
+    description: 'Building an automated computational pipeline for rapid design and in silico testing of therapeutic bispecific antibodies, deployed as a Streamlit web application.',
+    responsibilities: ['Built a Streamlit-based web app that automates parts of the bispecific antibody workflow', 'Presented at IFoRE 2025 and ACS NERD 2025'],
+    skills: ['Python', 'Streamlit', 'Computational Biology'],
+    researchAreas: ['Research Software', 'Antibody Design'],
+    displayOrder: 7,
+  },
+  {
+    id: 'exp-11',
+    organization: 'UB ScholarWorks',
+    role: 'Editorial Fellow',
+    location: 'University at Buffalo',
+    startDate: '',
+    endDate: '',
+    period: 'Current',
+    description: 'Accepted as an editorial fellow (board member) for UB\u2019s ScholarWorks journal, serving as a student reviewer.',
+    responsibilities: ['Serve on the editorial board as a student reviewer for UB ScholarWorks'],
+    skills: ['Peer Review', 'Scientific Communication'],
+    researchAreas: ['Scholarly Publishing'],
+    displayOrder: 8,
   },
   {
     id: 'exp-7',
@@ -510,7 +537,7 @@ const defaultExperience: ExperienceItem[] = [
     researchAreas: ['Environmental Genomics'],
     images: ['/uploads/scajaquada-creek-title-2025.webp', '/uploads/scajaquada-creek-presentation-2025.webp'],
     imageCaptions: ['Scajaquada Creek presentation title slide, presented by Aarish and Farhan Howlader', 'Presenting the whole-genome analysis methodology for the creek water samples'],
-    displayOrder: 7,
+    displayOrder: 9,
   },
   {
     id: 'exp-8',
@@ -524,7 +551,7 @@ const defaultExperience: ExperienceItem[] = [
     responsibilities: ['Co-ran the Emerging Research Incubator, teaching research methodologies to students around the world'],
     skills: ['Mentorship', 'Research Methods', 'Scientific Communication'],
     researchAreas: ['Research Education'],
-    displayOrder: 8,
+    displayOrder: 10,
   },
   {
     id: 'exp-9',
@@ -538,33 +565,6 @@ const defaultExperience: ExperienceItem[] = [
     responsibilities: ['Mentored middle school students through the Big Brothers Big Sisters program', 'Contributed approximately 50 hours of mentoring service'],
     skills: ['Mentorship', 'Communication', 'Youth Development'],
     researchAreas: [],
-    displayOrder: 9,
-  },
-  {
-    id: 'exp-10',
-    organization: 'Global Impact Laboratory',
-    role: 'Founding Member & Secretary',
-    location: 'University at Buffalo',
-    startDate: '2026',
-    endDate: 'Present',
-    description: 'Establishing a UB student organization that partners with nonprofits and other organizations to empower undergraduates to collaborate with underserved and disenfranchised communities.',
-    responsibilities: ['Develop decentralized, community-driven engineering solutions that address real-world problems', 'Partnered with an international nonprofit and building connections with its U.S.- and Malaysia-based teams', 'Working on a water purification system for a rural Malaysian island village'],
-    skills: ['Community Engineering', 'Partnership Building', 'Leadership'],
-    researchAreas: ['Environmental Engineering', 'Public Health'],
-    displayOrder: 10,
-  },
-  {
-    id: 'exp-11',
-    organization: 'UB ScholarWorks',
-    role: 'Editorial Fellow',
-    location: 'University at Buffalo',
-    startDate: '',
-    endDate: '',
-    period: 'Current',
-    description: 'Accepted as an editorial fellow (board member) for UB\u2019s ScholarWorks journal, serving as a student reviewer.',
-    responsibilities: ['Serve on the editorial board as a student reviewer for UB ScholarWorks'],
-    skills: ['Peer Review', 'Scientific Communication'],
-    researchAreas: ['Scholarly Publishing'],
     displayOrder: 11,
   },
 ];
@@ -593,9 +593,12 @@ export const databaseExperience: ExperienceItem[] = await readDatabaseCollection
 // Keep the Council role visible even when a database-backed experience list omits
 // it. The Council and Laboratory remain separate organizations.
 const globalImpactCouncilExperience = defaultExperience.find((item) => item.organization === 'Global Impact Council');
-export const experience = globalImpactCouncilExperience && !databaseExperience.some((item) => item.organization.trim().toLowerCase() === 'global impact council')
+const experienceWithCouncil = globalImpactCouncilExperience && !databaseExperience.some((item) => item.organization.trim().toLowerCase() === 'global impact council')
   ? [...databaseExperience, globalImpactCouncilExperience]
   : databaseExperience;
+
+// Most important first. The sort is stable, so rows without a display order keep their stored order.
+export const experience = [...experienceWithCouncil].sort((first, second) => first.displayOrder - second.displayOrder);
 
 export type EducationItem = {
   id: string;

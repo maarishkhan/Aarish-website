@@ -133,13 +133,13 @@ export default async function HomePage() {
           <p className="eyebrow">Currently</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { name: 'Williams Lab', role: 'Computational genetics research' },
-              { name: 'Global Impact Laboratory', role: 'Founding Member & Secretary' },
-              { name: 'UB ScholarWorks', role: 'Editorial Fellow' },
-              { name: 'Biomedical Engineering Society', role: 'Battle Bots Team Lead' },
+              { name: 'Williams Lab', role: 'Computational genetics research', href: '/experience#exp-williams-lab' },
+              { name: 'Global Impact Laboratory', role: 'Founding Member & Secretary', href: '/experience#exp-global-impact-laboratory' },
+              { name: 'UB ScholarWorks', role: 'Editorial Fellow', href: '/experience#exp-ub-scholarworks' },
+              { name: 'Biomedical Engineering Society', role: 'Battle Bots Team Lead', href: '/experience#lead-biomedical-engineering-society' },
             ].map((item) => (
               <li key={item.name}>
-                <Link href="/experience" className="card-surface card-hover flex h-full items-start gap-3 border-l-4 border-l-gold p-4">
+                <Link href={item.href as Route} className="card-surface card-hover flex h-full items-start gap-3 border-l-4 border-l-gold p-4">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
                   <span>
                     <span className="block text-sm font-semibold text-brand-dark">{item.name}</span>

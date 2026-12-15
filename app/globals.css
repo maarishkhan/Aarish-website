@@ -118,6 +118,17 @@ h2 {
   }
 }
 
+/* Linked entries (e.g. from the home page) land below the sticky header and are briefly highlighted. */
+.experience-anchor {
+  scroll-margin-top: 7rem;
+}
+
+.experience-anchor:target > article,
+.experience-anchor:target.card-surface {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 4px;
+}
+
 @keyframes helix-breathe {
   from { opacity: 0.22; }
   to { opacity: 0.4; }

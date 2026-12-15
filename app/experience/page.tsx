@@ -2,6 +2,9 @@ import { experience, formatPeriod } from '@/data/site-config';
 import { PageHeader } from '@/components/layout/page-header';
 import { leadershipGroupLabels, readCvContent } from '@/lib/cv-content-store';
 
+/** Stable anchor for linking straight to an entry, e.g. /experience#exp-williams-lab. */
+const anchor = (prefix: string, name: string) => `${prefix}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
 export const metadata = {
   title: 'Research Experience',
   description: 'Research and leadership experience in computational immunotherapy, neurological condition genetics, and low-cost water purification at the University at Buffalo.',
@@ -20,7 +23,7 @@ export default async function ExperiencePage() {
       <PageHeader eyebrow="Experience" title="Research and professional experience" />
       <ol className="relative ml-3 space-y-8 border-l-2 border-brand/15 pl-8 sm:ml-4 sm:pl-10">
         {experience.map((item) => (
-          <li key={item.id} className="relative">
+          <li key={item.id} id={anchor('exp', item.organization)} className="experience-anchor relative">
             <span className="absolute -left-[2.6rem] top-7 grid h-4 w-4 place-items-center rounded-full border-2 border-gold bg-white sm:-left-[3.1rem]" aria-hidden="true">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
             </span>
@@ -62,7 +65,7 @@ export default async function ExperiencePage() {
               <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">{group.label}</h3>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {group.items.map((item) => (
-                  <article key={item.organization} className="card-surface card-hover p-5">
+                  <article key={item.organization} id={anchor('lead', item.organization)} className="experience-anchor card-surface card-hover p-5">
                     <h4 className="text-lg font-semibold text-brand-dark">{item.organization}</h4>
                     {item.role && <p className="mt-1 text-sm font-medium text-slate-700">{item.role}</p>}
                     {item.note && <p className="mt-2 text-sm leading-6 text-slate-600">{item.note}</p>}
