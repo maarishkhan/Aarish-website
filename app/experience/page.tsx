@@ -31,7 +31,7 @@ export default async function ExperiencePage() {
             <div className="flex flex-col gap-3 md:flex-row md:justify-between md:items-start">
               <div>
                 <h2 className="text-2xl font-semibold text-brand-dark">{item.role}</h2>
-                <p className="mt-2 text-sm text-slate-600">{item.organization} • {item.location}</p>
+                <p className="mt-2 text-sm text-slate-600">{[item.organization, item.location].filter(Boolean).join(' • ')}</p>
               </div>
               {formatPeriod(item) && <p className="pill !mb-0 shrink-0 self-start normal-case tracking-normal">{formatPeriod(item)}</p>}
             </div>
